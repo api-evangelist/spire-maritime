@@ -1,4 +1,4 @@
-# Spire Maritime (spire-maritime)
+# Spire Maritime
 
 <!-- API-EVANGELIST-PROVENANCE:BEGIN -->
 > ### About this repository
@@ -64,123 +64,114 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-Spire Maritime (Spire Global) delivers satellite and terrestrial AIS vessel data - global ship positions, static vessel characteristics, voyage and destination data, port events, and predicted ETAs. The flagship **Maritime 2.0** service is **GraphQL-first** at a single endpoint, with a separate **raw-TCP AIS stream** for real-time message delivery in NMEA 0183 format.
+Spire Maritime (Spire Global) delivers satellite and terrestrial AIS vessel data - global ship positions, static vessel characteristics, voyage and destination data, port events, and predicted ETAs. The flagship Maritime 2.0 service is GraphQL-first at a single endpoint (https://api.spire.com/graphql, Bearer token auth), with a separate raw-TCP AIS stream for real-time message delivery in NMEA 0183 format. Access is enterprise / contact-sales. NOTE - following Spire Maritime's acquisition by Kpler, these APIs are being migrated/discontinued; new integrations are directed to developers.kpler.com.
 
-## Access model (read first)
+**Areas:** Vessel Tracking · AIS · Maritime · Satellite AIS · Ship Tracking · Real-Time Data · Maritime Data · Predicted ETA · Port Events · Location · GraphQL
 
-- **Enterprise / contact-sales.** Spire Maritime is not a public self-signup API. Access is granted through a commercial agreement; there is no published per-request price list. Pricing in `plans/` and `finops/` is modeled as contact-sales and marked `reconciled: false`.
-- **Token auth.** Both the GraphQL endpoint and the TCP stream authenticate with a Bearer token (`Authorization: Bearer <token>` for GraphQL; a token string sent on the TCP socket for the stream).
-- **Transports.** Request/response data is **GraphQL over HTTPS** (`https://api.spire.com/graphql`). Real-time AIS is a **raw TCP socket** (`streamingv2.ais.spire.com:56784`) emitting NMEA 0183 sentences - **not** WebSocket and **not** SSE.
-- **Migration note (important).** Following Spire Maritime's acquisition by **Kpler**, these APIs are being migrated/discontinued. `documentation.spire.com` now redirects to `servicedocs-sm.kpler.com`; the post-migration GraphQL endpoint is `https://api.sml.kpler.com/graphql` and the TCP stream moves to `streaming.sml.kpler.com:25000`. New integrations are directed to `developers.kpler.com` (migration support: `cs@kpler.com`). This entry records the Spire-branded surface as documented and flags the migration honestly.
+## Spire Maritime on APIs.io
 
-**APIs.json:** [https://raw.githubusercontent.com/api-evangelist/spire-maritime/refs/heads/main/apis.yml](https://raw.githubusercontent.com/api-evangelist/spire-maritime/refs/heads/main/apis.yml)
+Everything profiled for Spire Maritime is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/spire-maritime/](https://apis.io/providers/spire-maritime/)** — or go straight to one of the APIs or properties below.
 
-## Tags
+### APIs (5)
 
-- Vessel Tracking
-- AIS
-- Maritime
-- Satellite AIS
-- Ship Tracking
-- Real-Time Data
-- Maritime Data
-- Predicted ETA
-- Port Events
-- Location
-- GraphQL
+- [Spire Maritime Vessels API](https://apis.io/apis/spire-maritime/spire-maritime-vessels-api/) — GraphQL `vessels` query returning up to 1,000 vessels per page - static data (name, MMSI, IMO, callsign, flag, shipType, dimensions), last position update…
+- [Spire Maritime Messages API](https://apis.io/apis/spire-maritime/spire-maritime-messages-api/) — GraphQL query surface for decoded AIS messages (position and static/voyage reports) filtered by MMSI and time window, returned in large paginated batches.…
+- [Spire Maritime Port Events API](https://apis.io/apis/spire-maritime/spire-maritime-port-events-api/) — GraphQL port-event queries - `portEventsByVessel`, `portEventsByLocation`, and `portEventsByShipType` - surfacing vessel arrivals and departures (ATA/ATD),…
+- [Spire Maritime Predicted ETA / Routing API](https://apis.io/apis/spire-maritime/spire-maritime-predicted-eta-api/) — Predicted vessel routing and ETA - a `predictedVesselRoute` query taking an origin, destination, and vessel and returning the predicted sea route, distance,…
+- [Spire Maritime AIS TCP Stream](https://apis.io/apis/spire-maritime/spire-maritime-ais-tcp-stream/) — Always-on real-time AIS feed delivered over a RAW TCP SOCKET (not HTTP, not WebSocket). Client opens a TCP connection to streamingv2.ais.spire.com port…
 
-## Timestamps
+### Published properties
 
-- **Created:** 2026-07-12
-- **Modified:** 2026-07-12
+Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
 
-## APIs
+#### Collections (1)
 
-### Spire Maritime Vessels API
+Postman and Open Collection request collections.
 
-GraphQL `vessels` query returning up to 1,000 vessels per page - static data (name, MMSI, IMO, callsign, flag, shipType, dimensions), last position update (lat/long, course, heading, speed, `collectionType` SATELLITE or TERRESTRIAL), current voyage (destination, draught, ETA, matched port), and extended characteristics. Filter by MMSI/IMO/callsign/flag/shipType, area of interest (GeoJSON/WKT polygon), or last-position time range; cursor pagination via `first`/`after`.
+- [Spire Maritime 2.0 (GraphQL)](https://apis.io/collections/spire-maritime/open-spire-maritime/)
 
-- **Human URL:** [https://documentation.spire.com/maritime-2-0/](https://documentation.spire.com/maritime-2-0/)
-- **Base URL:** `https://api.spire.com/graphql`
+#### Security (2)
 
-#### Properties
+Authentication, trust centre, and vulnerability disclosure.
 
-- [Documentation](https://documentation.spire.com/maritime-2-0/)
-- [API Reference](https://documentation.spire.com/maritime-2-0/#graphql)
-- [GraphQL](graphql/spire-maritime.graphql) — [GraphQL SDL](https://spec.graphql.org/)
-- [Postman Collection](collections/spire-maritime.postman_collection.json) — [Postman Collection 2.1](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-- [Open Collection](collections/spire-maritime.opencollection.json) — [Open Collection 1.0](https://schema.opencollection.com/opencollection/v1.0.0.json)
+- [Spire Maritime Authentication](https://apis.io/security/spire-maritime/spire-maritime-authentication/)
+- [Spire Maritime Domain Security](https://apis.io/security/spire-maritime/spire-maritime-domain-security/)
 
-### Spire Maritime Messages API
+#### Plans and pricing (1)
 
-GraphQL query surface for decoded AIS messages (position and static/voyage reports) filtered by MMSI and time window, returned in large paginated batches. Used to pull recent and historical AIS message history over HTTPS rather than the always-on TCP stream. *Message-level field selection is representative and grounded in Spire's documented message model.*
+Published plans, tiers and prices.
 
-- **Human URL:** [https://documentation.spire.com/maritime-2-0/](https://documentation.spire.com/maritime-2-0/)
-- **Base URL:** `https://api.spire.com/graphql`
+- [Spire Maritime Plans Pricing](https://apis.io/plans/spire-maritime/spire-maritime-plans-pricing/)
 
-#### Properties
+#### Rate limits (1)
 
-- [Documentation](https://documentation.spire.com/maritime-2-0/)
-- [GraphQL](graphql/spire-maritime.graphql) — [GraphQL SDL](https://spec.graphql.org/)
+Published request limits.
 
-### Spire Maritime Port Events API
+- [Spire Maritime Rate Limits](https://apis.io/rate-limits/spire-maritime/spire-maritime-rate-limits/)
 
-GraphQL port-event queries - `portEventsByVessel`, `portEventsByLocation`, and `portEventsByShipType` - surfacing vessel arrivals and departures (ATA/ATD), port calls, and berth/anchorage events with state filtering.
+#### FinOps (1)
 
-- **Human URL:** [https://documentation.spire.com/maritime-2-0/#port-events](https://documentation.spire.com/maritime-2-0/#port-events)
-- **Base URL:** `https://api.spire.com/graphql`
+What the API costs to run, by operation.
 
-#### Properties
+- [Spire Maritime Finops](https://apis.io/finops/spire-maritime/spire-maritime-finops/)
 
-- [Documentation](https://documentation.spire.com/maritime-2-0/#port-events)
-- [GraphQL](graphql/spire-maritime.graphql) — [GraphQL SDL](https://spec.graphql.org/)
+## Where to find this API
 
-### Spire Maritime Predicted ETA / Routing API
+Links to the company's own pages. This repository publishes no copy of their specifications — the canonical document is theirs and lives at the URLs below.
 
-Predicted vessel routing and ETA - a `predictedVesselRoute` query taking an origin, destination, and vessel and returning the predicted sea route, distance, and estimated time of arrival / voyage duration. Complements the self-reported AIS ETA in `currentVoyage` with a computed, ocean-network ETA. *SDL shape is representative.*
-
-- **Human URL:** [https://documentation.spire.com/routing-api/](https://documentation.spire.com/routing-api/)
-- **Base URL:** `https://api.spire.com/graphql`
-
-#### Properties
-
-- [Documentation](https://documentation.spire.com/routing-api/)
-- [GraphQL](graphql/spire-maritime.graphql) — [GraphQL SDL](https://spec.graphql.org/)
-
-### Spire Maritime AIS TCP Stream
-
-Always-on real-time AIS feed delivered over a **RAW TCP SOCKET** (not HTTP, not WebSocket). The client opens a TCP connection to `streamingv2.ais.spire.com` port `56784`, authenticates with a token, and receives encoded AIS sentences in NMEA 0183 v4.0 with a timestamp TAG-block prefix, one sentence per line. A server-side cursor resumes the stream after brief disconnects. **There is NO documented WebSocket (wss://) endpoint.**
-
-- **Human URL:** [https://documentation.spire.com/tcp-stream-v2/using-the-tcp-stream/](https://documentation.spire.com/tcp-stream-v2/using-the-tcp-stream/)
-- **Base URL:** `streamingv2.ais.spire.com:56784` (raw TCP)
-
-#### Properties
-
-- [Documentation](https://documentation.spire.com/tcp-stream-v2/using-the-tcp-stream/)
-
-## Transport honesty
-
-| Surface | Transport | Confirmed? |
-|---|---|---|
-| Vessels / Messages / Port Events / Predicted ETA | GraphQL over HTTPS (`api.spire.com/graphql`, Bearer) | Yes |
-| Real-time AIS | Raw TCP socket (`streamingv2.ais.spire.com:56784`, NMEA 0183) | Yes |
-| WebSocket (`wss://`) | — | **No such endpoint documented** |
-
-See [review.yml](review.yml) for the full WebSocket determination and confirmed-vs-modeled breakdown.
-
-## Common Properties
-
-- [Domain Security](security/spire-maritime-domain-security.yml)
-- [Authentication](authentication/spire-maritime-authentication.yml)
-- [GitHub Organization](https://github.com/spireglobal)
-- [LinkedIn](https://www.linkedin.com/company/spire-global)
 - [Website](https://spire.com/maritime/)
 - [Documentation](https://documentation.spire.com/)
-- [Plans](plans/spire-maritime-plans-pricing.yml)
-- [Rate Limits](rate-limits/spire-maritime-rate-limits.yml)
-- [Fin Ops](finops/spire-maritime-finops.yml)
+- [GitHub](https://github.com/spireglobal)
 
-## Maintainers
+## API Evangelist rating
 
-**FN:** Kin Lane
-**Email:** kin@apievangelist.com
+**Kin Score 15.7** — emerging · rubric 0.24.0 · scored 2026-10-17
+
+| Facet | Score |
+|---|---|
+| Discoverability | 71.4 |
+| Contract quality | 0.0 |
+| Contract governance | 0.0 |
+| Operational transparency | 10.5 |
+| Developer ergonomics | 32.9 |
+| Access clarity | 5.3 |
+
+**Agent readiness 3.1** — human-only
+
+| Agent-readiness dimension | Result |
+|---|---|
+| Spec Presence | — |
+| Agentic Access | — |
+| Reversibility Documented | — |
+| MCP Server | — |
+| Auth Clarity | bearer (partial credit) |
+| Idempotency | — |
+| Error Semantics | — |
+| OpenAPI Examples | — |
+| Rate Limit Signal | derived (partial credit) |
+| Event Surface Described | — |
+| Agent Skills | — |
+| Well Known Catalog | — |
+| Consent Identity | — |
+| Agent Card | — |
+| Dry Run Mode | — |
+| Delegated Identity | — |
+| Protected Resource Metadata | — |
+| Dynamic Client Registration | — |
+| Agentic Commerce | — |
+
+**Regulatory alignment 11.8** — Horizontal (data, software, accessibility, platform)
+
+The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/spire-maritime/](https://apis.io/providers/spire-maritime/).
+
+## How this profile is made
+
+API Evangelist profiles a company's public API surface the way a developer would find it: the website, developer portal and documentation, the specifications it publishes, its public repositories, and its pricing, status and changelog pages. From that it derives the properties above — contracts split per API, workflows, schemas, collections, governance rules, plans and rate limits — and scores them against the published [Kin Score rubric](https://github.com/api-evangelist/kin-score).
+
+The artifacts are published on [APIs.io](https://apis.io), not in this repository. This repository is the public record for Spire Maritime: the place to say something is wrong, missing or out of date, and to ask for a re-score or a removal.
+
+## Open an issue
+
+- **Something about this listing** — a wrong description, a missing API, a stale artifact or a question about the rating: [open an issue on this repository](https://github.com/api-evangelist/spire-maritime/issues/new).
+- **A new API, or one that is not in the catalog yet** — [submit it on APIs.io](https://apis.io/add/).
+- **Anything else** — [the APIs.io inbox](https://github.com/api-search/inbox/issues/new) or [info@apievangelist.com](mailto:info@apievangelist.com).
