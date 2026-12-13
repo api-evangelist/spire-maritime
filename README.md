@@ -72,23 +72,47 @@ Spire Maritime (Spire Global) delivers satellite and terrestrial AIS vessel data
 
 Everything profiled for Spire Maritime is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/spire-maritime/](https://apis.io/providers/spire-maritime/)** — or go straight to one of the APIs or properties below.
 
-### APIs (5)
+### APIs (6)
 
 - [Spire Maritime Vessels API](https://apis.io/apis/spire-maritime/spire-maritime-vessels-api/) — GraphQL `vessels` query returning up to 1,000 vessels per page - static data (name, MMSI, IMO, callsign, flag, shipType, dimensions), last position update…
 - [Spire Maritime Messages API](https://apis.io/apis/spire-maritime/spire-maritime-messages-api/) — GraphQL query surface for decoded AIS messages (position and static/voyage reports) filtered by MMSI and time window, returned in large paginated batches.…
 - [Spire Maritime Port Events API](https://apis.io/apis/spire-maritime/spire-maritime-port-events-api/) — GraphQL port-event queries - `portEventsByVessel`, `portEventsByLocation`, and `portEventsByShipType` - surfacing vessel arrivals and departures (ATA/ATD),…
 - [Spire Maritime Predicted ETA / Routing API](https://apis.io/apis/spire-maritime/spire-maritime-predicted-eta-api/) — Predicted vessel routing and ETA - a `predictedVesselRoute` query taking an origin, destination, and vessel and returning the predicted sea route, distance,…
 - [Spire Maritime AIS TCP Stream](https://apis.io/apis/spire-maritime/spire-maritime-ais-tcp-stream/) — Always-on real-time AIS feed delivered over a RAW TCP SOCKET (not HTTP, not WebSocket). Client opens a TCP connection to streamingv2.ais.spire.com port…
+- [Spire Maritime API](https://apis.io/apis/spire-maritime/spire-maritime-api/) — Spire Maritime API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-11); not the provider's own document.
 
 ### Published properties
 
 Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
+
+#### JSON Schema (6)
+
+The data models the API reads and writes.
+
+- [GetQuotaResponse](https://apis.io/schemas/spire-maritime/spire-maritime-get-quota-response/)
+- [GetSatelliteSatelliteidResponse](https://apis.io/schemas/spire-maritime/spire-maritime-get-satellite-satelliteid-response/)
+- [GetTaskingWindowsResponse](https://apis.io/schemas/spire-maritime/spire-maritime-get-tasking-windows-response/)
+- [GetUploadsResponse](https://apis.io/schemas/spire-maritime/spire-maritime-get-uploads-response/)
+- [GetV2AvailabilityResponse](https://apis.io/schemas/spire-maritime/spire-maritime-get-v2-availability-response/)
+- [GetWindowsResponse](https://apis.io/schemas/spire-maritime/spire-maritime-get-windows-response/)
+
+#### JSON-LD (1)
+
+Linked-data contexts for the provider's vocabulary.
+
+- [Spire Maritime Context](https://apis.io/jsonld/spire-maritime/spire-maritime-context/)
 
 #### Collections (1)
 
 Postman and Open Collection request collections.
 
 - [Spire Maritime 2.0 (GraphQL)](https://apis.io/collections/spire-maritime/open-spire-maritime/)
+
+#### Governance rules (1)
+
+Spectral rulesets for the provider's contracts.
+
+- [Spire Maritime API Rules](https://apis.io/rules/spire-maritime/spire-maritime-rules/)
 
 #### Security (2)
 
@@ -121,20 +145,26 @@ Links to the company's own pages. This repository publishes no copy of their spe
 
 - [Website](https://spire.com/maritime/)
 - [Documentation](https://documentation.spire.com/)
+- [Getting started](https://developers.wx.spire.com/overview)
+- [Pricing](https://spire.com/plans/)
+- [Blog](https://www.kpler.com/resources/blog)
+- [Terms of service](https://www.kpler.com/company/terms-of-use)
+- [Privacy policy](https://www.kpler.com/company/privacy)
 - [GitHub](https://github.com/spireglobal)
+- [Status](https://status.spire.com/)
 
 ## API Evangelist rating
 
-**Kin Score 15.7** — emerging · rubric 0.24.0 · scored 2026-10-17
+**Kin Score 15.5** — emerging · rubric 0.30.0 · scored 2026-12-05
 
 | Facet | Score |
 |---|---|
-| Discoverability | 71.4 |
+| Discoverability | 78.6 |
 | Contract quality | 0.0 |
 | Contract governance | 0.0 |
-| Operational transparency | 10.5 |
+| Operational transparency | 11.9 |
 | Developer ergonomics | 32.9 |
-| Access clarity | 5.3 |
+| Access clarity | 4.3 |
 
 **Agent readiness 3.1** — human-only
 
@@ -159,8 +189,15 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Protected Resource Metadata | — |
 | Dynamic Client Registration | — |
 | Agentic Commerce | — |
+| Pagination Ratio | na |
+| Operation Distinctiveness | na |
+| MCP Tool Quality | na |
+| Onboarding Descriptor | — |
+| Dns Aid Index | na |
+| Markdown Negotiation | na |
+| Unattended Agent Grants | na |
 
-**Regulatory alignment 11.8** — Horizontal (data, software, accessibility, platform)
+**Regulatory alignment 5.9** — Horizontal (data, software, accessibility, platform)
 
 The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/spire-maritime/](https://apis.io/providers/spire-maritime/).
 
